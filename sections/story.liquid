@@ -1,0 +1,228 @@
+<script src="https://code.jquery.com/jquery-3.7.1.slim.min.js" integrity="sha256-kmHvs0B+OpCW5GVHUNjv9rOmY0IvSIRcf7zGUDTDQM8=" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-modal/0.9.1/jquery.modal.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-modal/0.9.1/jquery.modal.min.css" />
+
+<section class="story">
+  <img class="w-100 hide-mobile" src="{{ section.settings.image-bg | img_url: '2000x' }}">
+  <img class="w-100 hide-desktop" src="{{ section.settings.image-bg-xs | img_url: '800x' }}">
+
+  <div class="text-container container-1">
+    <h2 class="title">{{ section.settings.title-1 }}</h2>
+    <div class="desc">{{ section.settings.desc-1 }}</div>
+    {% comment %} <a class="cta" href="#modal1" rel="modal:open">Watch Video</a> {% endcomment %}
+  </div>
+  <div id="modal1" class="modal">
+    <iframe class="video" src="https://www.youtube.com/embed/LxOCfktlao8" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+  <img class="w-100 hide-desktop" src="{{ section.settings.image-bg-2-xs | img_url: '800x' }}">
+  <div class="text-container container-2">
+    <h4 class="subtitle">{{ section.settings.subtitle-2 }}</h4>
+    <h2 class="title">{{ section.settings.title-2 }}</h2>
+    <div class="desc">{{ section.settings.desc-2 }}</div>
+  </div>
+  <img class="w-100 hide-desktop" src="{{ section.settings.image-bg-3-xs | img_url: '800x' }}">
+  <div id="sourced" class="text-container container-3">
+    <h4 class="subtitle">{{ section.settings.subtitle-3 }}</h4>
+    <h2 class="title">{{ section.settings.title-3 }}</h2>
+    <div class="desc">{{ section.settings.desc-3 }}</div>
+    <a class="cta" href="#modal2" rel="modal:open">Watch Video</a>
+  </div>
+  <div id="modal2" class="modal">
+    <iframe class="video" src="https://www.youtube.com/embed/csvL__aQPFk" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+  <img class="w-100 hide-desktop" src="{{ section.settings.image-bg-4-xs | img_url: '800x' }}">
+  <div id="earth" class="text-container container-4">
+    <h4 class="subtitle">{{ section.settings.subtitle-4 }}</h4>
+    <h2 class="title">{{ section.settings.title-4 }}</h2>
+    <div class="desc">{{ section.settings.desc-4 }}</div>
+    <a class="cta" href="#modal3" rel="modal:open">Watch Video</a>
+  </div>
+  <div id="modal3" class="modal">
+    <iframe class="video" src="https://www.youtube.com/embed/8n6UsBHpr5s" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+  <img class="w-100 hide-desktop" src="{{ section.settings.image-bg-5-xs | img_url: '800x' }}">
+  <div id="hand" class="text-container container-5">
+    <h4 class="subtitle">{{ section.settings.subtitle-5 }}</h4>
+    <h2 class="title">{{ section.settings.title-5 }}</h2>
+    <div class="desc">{{ section.settings.desc-5 }}</div>
+
+    <a class="cta" href="#modal4" rel="modal:open">Watch Video</a>
+
+    <h2 class="title bottom hide-desktop">A SPIRIT SEED IS BORN!</h2>
+  </div>
+  <div id="modal4" class="modal">
+    <iframe class="video" src="https://www.youtube.com/embed/fY3PNpIKtY8" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+  <div class="position-relative hide-desktop">
+    <img class="w-100 hide-desktop" src="{{ section.settings.image-bg-6-xs | img_url: '800x' }}">
+
+    <div class="text-container bottom flex-container">
+      <div>
+        <a class="cta bottom" href="{{ section.settings.bottom-url }}">SHOP</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+  {
+    "name": "Story",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Full Width Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "image-bg",
+        "label": "Background Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "image-bg-xs",
+        "label": "Hero Image - Mobile"
+      },
+      {
+        "type": "image_picker",
+        "id": "image-bg-2-xs",
+        "label": "Image 2 - Mobile"
+      },
+      {
+        "type": "image_picker",
+        "id": "image-bg-3-xs",
+        "label": "Image 3 - Mobile"
+      },
+      {
+        "type": "image_picker",
+        "id": "image-bg-4-xs",
+        "label": "Image 4 - Mobile"
+      },
+      {
+        "type": "image_picker",
+        "id": "image-bg-5-xs",
+        "label": "Image 5 - Mobile"
+      },
+      {
+        "type": "image_picker",
+        "id": "image-bg-6-xs",
+        "label": "Image 6 - Mobile"
+      },
+      {
+        "type": "header",
+        "content": "Text Block 1"
+      },
+      {
+        "type": "text",
+        "id": "title-1",
+        "label": "Title",
+        "default": "The<br>Journey"
+      },
+      {
+        "type": "textarea",
+        "id": "desc-1",
+        "label": "Desc",
+        "default": "All Journeys start with an idea. An vision on how you want to effect this world, what mark you want to leave.  My Journey started with a dream to inspire creativity, to create connections, and share the magic of pinecones. Follow the story below to see how Spirit Seeds are created."
+      },
+      {
+        "type": "header",
+        "content": "Text Block 2"
+      },
+      {
+        "type": "text",
+        "id": "subtitle-2",
+        "label": "Subtitle",
+        "default": "The Vision"
+      },
+      {
+        "type": "text",
+        "id": "title-2",
+        "label": "Title",
+        "default": "PINECONES & CRYSTALS"
+      },
+      {
+        "type": "textarea",
+        "id": "desc-2",
+        "label": "Desc",
+        "default": "Discovering the mystical efffects of crystals and the amazing wonders of pinecones, led me to start creating wearable works of art from these natural materials."
+      },
+      {
+        "type": "header",
+        "content": "Text Block 3"
+      },
+      {
+        "type": "text",
+        "id": "subtitle-3",
+        "label": "Subtitle",
+        "default": "Finding the Pinecone"
+      },
+      {
+        "type": "text",
+        "id": "title-3",
+        "label": "Title",
+        "default": "CLIMING AND COLLECTING "
+      },
+      {
+        "type": "textarea",
+        "id": "desc-3",
+        "label": "Desc",
+        "default": "I go deep into the lush and generous forest of BC, Canada in search of a special vairty of pine tree. These trees produce a very unquic pinecone. I climb to the top of these trees, somewhere from 60-80 feet, in order to hand pick each pinecone. This allows me to select each shape and ensures the pinecone is still alive and active."
+      },
+      {
+        "type": "header",
+        "content": "Text Block 4"
+      },
+      {
+        "type": "text",
+        "id": "subtitle-4",
+        "label": "Subtitle",
+        "default": "Crystal Hunting"
+      },
+      {
+        "type": "text",
+        "id": "title-4",
+        "label": "Title",
+        "default": "THAILAND ADVENTURE"
+      },
+      {
+        "type": "textarea",
+        "id": "desc-4",
+        "label": "Desc",
+        "default": "Once or twice a year I head to the mecca of healing stone Thialand to search for the crystals and gemstones. Each stone or gem has to be a certain cut, and shape to be used for Spirit Seed Pendants. Countless hours or sifting and selecting are put in to find all the stones needed."
+      },
+      {
+        "type": "header",
+        "content": "Text Block 5"
+      },
+      {
+        "type": "text",
+        "id": "subtitle-5",
+        "label": "Subtitle",
+        "default": "THE CREATION"
+      },
+      {
+        "type": "text",
+        "id": "title-5",
+        "label": "Title",
+        "default": "HANDMADE PROCESS"
+      },
+      {
+        "type": "textarea",
+        "id": "desc-5",
+        "label": "Desc",
+        "default": "Once all the materials have been collected the long and beautiful crafting process can begin. Every step is done by hand. Taking many hours, lots of love and a focused intention to create each Spirit Seed Pendant."
+      },
+      {
+        "type": "url",
+        "id": "bottom-url",
+        "label": "Bottom URL",
+        "default": "/collections/all"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Story",
+        "category": "Custom"
+      }
+    ]
+  }
+{% endschema %}

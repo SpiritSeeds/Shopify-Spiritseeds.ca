@@ -1,0 +1,56 @@
+{% render "blocks.custom_fields" with resource_type: "products", blocks: section.blocks %}
+{% schema %}
+  {
+    "name": {
+        "en": "Custom Fields"
+    },
+    "settings": [
+        {
+            "type": "paragraph",
+            "content": "[View Documentation](https:\/\/custom-fields.docs.bonify.io\/)"
+        },
+        {
+            "type": "paragraph",
+            "content": "[Edit Custom Fields](https:\/\/customfields.bonify.io\/dashboard\/spiritseed-pinecones.myshopify.com\/products\/configure)"
+        }
+    ],
+    "templates": [
+        "product"
+    ],
+    "presets": [
+        {
+            "name": "Custom Fields",
+            "blocks": []
+        }
+    ],
+    "blocks": [
+        {
+            "type": "cf_f_html",
+            "name": {
+                "en": "HTML"
+            },
+            "settings": [
+                {
+                    "type": "select",
+                    "id": "key",
+                    "label": "Select a Field",
+                    "options": [
+                        {
+                            "value": "custom_fields.details",
+                            "label": "Crystal Meaning"
+                        },
+                        {
+                            "value": "custom_fields.specs",
+                            "label": "Specs"
+                        },
+                        {
+                            "value": "custom_fields.shipping",
+                            "label": "Shipping"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+{% endschema %}

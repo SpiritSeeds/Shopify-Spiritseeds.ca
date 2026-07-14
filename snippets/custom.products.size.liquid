@@ -1,0 +1,9 @@
+{% if product.metafields["custom"]["size"] != blank %}
+  <div class="custom-field custom-field__size custom-field__type--single-line-text-field">
+    <h3 class="custom-field--title">Size</h3>
+    <div class="custom-field--value">
+      {{ product.metafields["custom"]["size"] }}
+
+    </div>
+  </div>
+{% endif %}

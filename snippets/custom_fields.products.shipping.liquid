@@ -1,0 +1,9 @@
+{% if product.metafields["custom_fields"]["shipping"] != blank %}
+  <div class="custom-field custom-field__shipping custom-field__type--html">
+    <h3 class="custom-field--title">Shipping</h3>
+    <div class="custom-field--value">
+      {{ product.metafields["custom_fields"]["shipping"] }}
+
+    </div>
+  </div>
+{% endif %}

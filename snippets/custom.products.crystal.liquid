@@ -1,0 +1,9 @@
+{% if product.metafields["custom"]["crystal"] != blank %}
+  <div class="custom-field custom-field__crystal custom-field__type--single-line-text-field">
+    <h3 class="custom-field--title">Crystal</h3>
+    <div class="custom-field--value">
+      {{ product.metafields["custom"]["crystal"] }}
+
+    </div>
+  </div>
+{% endif %}

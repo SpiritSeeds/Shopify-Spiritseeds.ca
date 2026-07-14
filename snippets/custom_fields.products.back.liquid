@@ -1,0 +1,9 @@
+{% if product.metafields["custom_fields"]["back"] != blank %}
+  <div class="custom-field custom-field__back custom-field__type--text">
+    <h3 class="custom-field--title">Back</h3>
+    <div class="custom-field--value">
+      {{ product.metafields["custom_fields"]["back"] }}
+
+    </div>
+  </div>
+{% endif %}
