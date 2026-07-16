@@ -13,6 +13,11 @@ Short version: **the site works — nothing crashes — but a shopper who wants 
 
 The single most useful thing I found: **almost every dead-end traces back to one root cause — the store was never finished after you renamed it.** Old domain links, a 2023 copyright, "Under Construction" pages still wired into the menu, empty collections. It's not ten problems. It's one unfinished migration showing up in ten places.
 
+> **⚠️ Correction to this audit (added after the content audit, 16 Jul 2026).**
+> An earlier version of this report claimed the **Repairs & Warranty page has no way to request a repair**. **That was wrong, and I'm correcting it rather than leaving it.** The page *does* contain a working link — `<a href="https://spiritseedsform.notion.site/ebbfc338ec2c46c6983947ead47c6499?pvs=105">"REPAIR REQUEST FORM"</a>` — which returns `200 OK`. My original check only looked for a *Shopify-native* form (`form_type=contact`, `<textarea>`, `mailto:`, `tel:`) on the page itself, so an external form was invisible to it. The finding is downgraded from "broken flow" to a minor "off-site dependency" (it hands the customer to a Notion page mid-warranty-claim). **The repair flow is not broken.** Everything else in this report stands as verified.
+
+> **➕ Added after the content audit:** the **`/pages/about` page is completely empty** — it renders `<h1 class="majortitle">About</h1>` followed by an empty `<div class="rte"></div>` and nothing else. It is live and crawlable. It is not linked from the main nav (the nav's "About" points to `/pages/story`), so it's an orphan — but it's indexable and will be found. Recommend deleting it or redirecting it to `/pages/story`.
+
 ### 1. Your front page gives a shopper nowhere to go but a guess
 
 **What's wrong:** The homepage links to 3 products — a hoodie, a replacement chain, and a $5 sticker. To see any of your 147 pieces of jewelry, a visitor must pick one of 14 collection links from a menu and hope.
@@ -47,7 +52,7 @@ The single most useful thing I found: **almost every dead-end traces back to one
 
 ### 5. There is no way to answer "what if I don't like it?" — anywhere
 
-**What's wrong:** No refund policy, no shipping policy, no returns info, no FAQ. Not in the footer, not on the product page, not in the cart. The word "refund" appears **zero times** on your homepage. Your "Lifetime Warranty & Repairs" page describes the warranty but has **no form, no email, and no phone number** to actually claim it.
+**What's wrong:** No refund policy, no shipping policy, no returns info, no FAQ. Not in the footer, not on the product page, not in the cart. The word "refund" appears **zero times** on your homepage. (Your "Lifetime Warranty & Repairs" page *does* work — see the correction note below — but it's the only trust page you have.)
 
 **Why it costs sales:** Every shopper hits this question right before paying. With no answer, the safe choice is to close the tab. You're also missing express checkout ("Buy it now" / Shop Pay / Apple Pay), so the last step is slower than it needs to be.
 
@@ -73,7 +78,7 @@ The single most useful thing I found: **almost every dead-end traces back to one
 | Product page | **Missing affordance** | **No shipping or returns information** at the decision point. No delivery estimate, no processing time, no return window. | PDP: no match for `ships? (in\|within)\|delivery\|processing time` |
 | Product page | **Dead-end reference** | `BreadcrumbList` schema is emitted, but **no breadcrumb UI is rendered** — the machine-readable back-path exists, the human one doesn't. | JSON-LD contains `"@type":"BreadcrumbList"`; no `<nav>` with breadcrumb class exists in the HTML |
 | Product page | **Missing affordance** | Every product has exactly **1 variant** and is in stock — genuinely one-of-a-kind — but nothing says "only one available." | `products.json`: all 150 products have `variants.length === 1` |
-| Repairs & Warranty page | **Missing affordance / broken flow** | Page promises a "Lifetime Warranty & Repairs" but offers **no contact form, no mailto, no phone** — no way to actually start a repair. Dead-ends the user. | `/pages/repairs-and-warranty`: `form_type=contact` → **false**, `<textarea>` → **false**, `mailto:` → **none**, `tel:` → **none** |
+| Repairs & Warranty page | **Off-site dependency** (downgraded — see correction) | The repair flow **works**, but it hands off to an external **Notion** form on a third-party domain (`spiritseedsform.notion.site`), whose browser tab title is just "Notion". Functional, but it drops the customer out of your brand at a trust-sensitive moment. | `<a href="https://spiritseedsform.notion.site/ebbfc338ec2c46c6983947ead47c6499?pvs=105" title="...">"REPAIR REQUEST FORM"</a>` — verified `200 OK` |
 | Sitewide | **Missing affordance** | **No policy layer exists.** `/policies/refund-policy`, `/policies/shipping-policy`, `/policies/privacy-policy`, `/policies/terms-of-service` → all **404**. Footer contains no policy links (`refund\|return\|shipping\|privacy\|terms\|policy` all absent from the footer block). | All four `GET /policies/*` → `404`; footer keyword scan → all false |
 | Sitewide | **Missing affordance** | No email address or phone number published anywhere. Contact form is the only channel. | No `mailto:` or `tel:` on homepage, contact, custom-orders, or warranty pages |
 | Cart | **Missing affordance** | No returns/guarantee reassurance and no shipping estimate at the point of commitment. | `/cart` — generic theme boilerplate only |
@@ -171,7 +176,7 @@ Real strengths — the fixing session should not break them:
 8. **Fix the `tear-drop-pinecone-earrings` collection rules** — it currently contains hoodies and gift cards.
 9. **Resolve the label collisions**: "Accessories" ×2, "Crystal Pinecone(s)" ×2, "Mini/Opal Pinecone" → same page.
 10. **Add shipping + returns info to the product page** — the decision moment.
-11. **Give the warranty page a way to claim the warranty** (contact form or mailto).
+11. *(Optional)* **Bring the repair request form on-site.** It currently works but lives on an external Notion page — a native Shopify form would keep the customer in your brand.
 
 ### Tier 3 — polish
 12. Fix the two typos: `<title>` "Jewerly", announcement bar "natures Harmoney".
