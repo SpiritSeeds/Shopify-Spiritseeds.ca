@@ -13,6 +13,8 @@ Short version: **you wrote something genuinely special, and then put it on the p
 
 That's the whole content story in one sentence. Your story pages (the climb, the harvest, the artisan) are original, specific, and exactly what Google's quality guidelines reward. Your product pages are generic crystal lore that says nothing about the thing you're selling.
 
+> **⚠️ Two findings in this report were later corrected by audit 04. Please read audit 04's "Corrections" section.** In short: **(1)** your policy pages **do** exist and are good (I checked the wrong URLs) — Trustworthiness revised 6/25 → 13/25, and the "publish policies" recommendation becomes "surface the policies you already have"; **(2)** a review app (**Fera.ai**) **is** installed — but it renders only placeholder stars, which is a worse problem than none. Corrections are marked inline below.
+
 ### 1. Your product descriptions are copied from a book — and so is everyone else's
 
 **What's wrong:** Your product copy is lifted, near-verbatim, from **Judy Hall's *The Crystal Bible*** — a copyrighted book whose text is reproduced across dozens of crystal retail sites. Your Ethiopian Opal page reads: *"Opal is absorbent and reflective. It picks up thoughts and feelings, amplifies them, and returns them to source."* I searched that phrase — it appears on Crystal Vaults, Kernowcraft, Tiny Rituals, Raven Crystals, and many more.
@@ -29,13 +31,15 @@ That's the whole content story in one sentence. Your story pages (the climb, the
 
 **How big a deal:** 🔴 **Critical** — but it's the *happiest* finding in this whole suite. You don't need to write anything new. You need to move what you already wrote.
 
-### 3. Your reviews aren't reviews — they're anonymous quotes with no names
+### 3. Your reviews aren't reviews — they're a review app's *loading placeholders*
 
-**What's wrong:** Your homepage "Reviews" section has 5 star-ratings typed as text characters (★★★★★) and testimonial quotes with **no reviewer name, no date, no photo, no verification, and no review schema**. There is no review app installed (no Judge.me, Loox, Yotpo, or Stamped).
+> **⚠️ Partially corrected (see audit 04, Correction 2).** I originally wrote "there is no review app installed." **Wrong — Fera.ai is installed** and loads on every page. The corrected finding is worse, not better.
 
-**Why it costs sales:** Anonymous testimonials are the least persuasive form of social proof — shoppers discount them automatically because anyone can type them. Google gives them **zero** weight, so you get no star ratings in search results. A single real, named, dated review outperforms five anonymous ones.
+**What's wrong:** Fera.ai loads on every page (`cdn.fera.ai`, `api.fera.ai`), and on the homepage it renders **77 elements whose CSS classes literally contain the word `placeholder`** — `fera-storeRating-widget-placeholder`, `fera-placeholder fera-stars`. The ★★★★★ a visitor sees **are the app's skeleton loading state, not real ratings.** On product pages Fera renders **nothing at all**: no reviews, no rating, no "write a review" button. Alongside that, your homepage testimonial quotes have **no name, no date, no verification, and no review schema**.
 
-**How big a deal:** 🟠 **High.** With zero sales you have no reviews to show yet — which is honest and fine. But the *fake-looking* anonymous version is arguably worse than nothing.
+**Why it costs sales:** A shopper sees five-star ratings with nothing behind them. Best case that reads as broken; worst case as dishonest — which is corrosive for a brand whose entire pitch is authenticity. You're also paying the page-weight cost of a review platform that displays zero reviews.
+
+**How big a deal:** 🟠 **High.** With zero sales you have no reviews yet — honest and fine. But displaying *placeholder* stars is worse than displaying nothing. Either configure Fera or remove it.
 
 ### 4. Almost every image on your site is invisible to Google
 
@@ -76,9 +80,9 @@ That's the whole content story in one sentence. Your story pages (the climb, the
 | **Experience** | **17**/25 | 🟢 **Your strongest area — by a distance.** Genuine first-hand narrative: *"My name is Tristan, the creator of Spirit Seeds. I have been making these little wonders for the last 7 years."* First-person account of climbing for cones, the pineal-gland origin story, real process documentation with original photography. This is the real thing and most competitors don't have it. 🔴 Deduction: none of it reaches a product page, and the experience claim contradicts itself (7 vs. 10 years). |
 | **Expertise** | **8**/25 | 🟢 Tristan is named on `/pages/makers` with a years-of-craft claim. 🔴 No author bio, no `Person` schema, no photo of the maker, no credentials, no named byline on any product. 🔴 Product copy is *borrowed* expertise (a book), not demonstrated expertise. 🔴 No materials specification anywhere — for handmade jewelry, "what metal is this?" is a basic expertise signal and it's unanswered on all 150 products. |
 | **Authoritativeness** | **5**/25 | 🔴 No press, no external citations, no "as seen in", no partnerships. 🔴 The warranty page says *"including repairs of Spirit Seeds purchased through our retailers"* — **you have retailers!** That's a real authority signal and it appears exactly once, in a subordinate clause on a warranty page. 🔴 Brand name is inconsistent across the site ("Spirit Seeds" / "Spirit Seeds Pinecones" / "SpiritSeed Pinecones" in schema). |
-| **Trustworthiness** | **6**/25 | 🔴 **No policy pages exist** — refund, shipping, privacy, terms all 404. 🔴 No email or phone published anywhere. 🔴 Reviews are anonymous and unverifiable. 🔴 Copyright says 2023. 🔴 Unsourced claim on the homepage: *"Every living pinecone we use contains up to 100 active living tree seeds."* 🟢 HTTPS valid. 🟢 Real physical location named (Okanagan, British Columbia). 🟢 Lifetime warranty offered, and the repair request form works. |
+| **Trustworthiness** | **13**/25 *(revised up from 6)* | 🟢 **Policies exist and are strong** — 14-day returns, full shipping rate table, RMA process, 3,019-word terms, privacy policy. 🟢 Contact email published (`spiritseedspinecones@gmail.com`). 🟢 HTTPS valid. 🟢 Real location named. 🟢 Lifetime warranty + working repair form. 🔴 But policies are **footer-only** — absent from PDP, cart, and checkout (Shopify's native `/policies/*` are empty). 🔴 Reviews show **placeholder** stars with no reviews behind them. 🔴 Copyright says 2023. 🔴 Privacy policy cites a **dead domain** (`www.spirit-seeds.com`). 🔴 **Location contradiction**: footer says "Okanagan", shipping policy says "Vancouver studio". 🔴 Email is Gmail + retired brand name. 🔴 Unsourced claim: *"up to 100 active living tree seeds."* |
 
-**Total E-E-A-T: 36/100**
+**Total E-E-A-T: 43/100** *(revised up from 36 — see audit 04, Correction 1)*
 
 **The pattern:** you score well on the hardest thing to fake (real experience) and badly on the easiest things to fix (policies, contact details, attribution). That's an unusual and *very* fixable profile. Most stores have the opposite problem.
 
@@ -112,7 +116,7 @@ How likely is your content to be quoted by ChatGPT, Perplexity, or Google AI Ove
 | 2 | **81 of 150 products share a description with at least one other product.** Only **97 distinct descriptions** across 150 products. | 7 products share the "natural pinecone" text; 7 share the labradorite text; 4 share the earring text |
 | 3 | **28 duplicate product titles covering 76 products.** Ten products are titled just "Labradorite". | `products.json` title collision analysis |
 | 4 | **Descriptions describe the stone, never the product.** No dimensions, no metal, no chain spec, no pinecone species, no weight — on any of 150 products. | Full-text scan of all `body_html` |
-| 5 | **No policy pages.** Refund, shipping, privacy, terms all 404. | `GET /policies/*` → 404 ×4 |
+| ~~5~~ | **❌ RETRACTED — "No policy pages" was WRONG.** Policies exist as custom pages and are footer-linked: `/pages/shipping-and-returns` (1,012 w, **14-day returns**, shipping rates, RMA process), `/pages/terms-and-conditions` (3,019 w), `/pages/privacy-policy` (1,159 w). I checked only Shopify's *native* `/policies/*` URLs. **Replacement finding:** those native URLs are empty, so **checkout shows no policies**; and the policies never appear on the product page or in the cart. See audit 04, Correction 1. | `GET /pages/shipping-and-returns` → 200 |
 | 6 | **`/pages/about` is completely empty** — renders `<h1>About</h1>` and an empty rich-text div. Live and crawlable. | `<h1 class="majortitle">About</h1> </div> <div class="rte"> </div>` |
 
 ### 🟠 High
@@ -150,7 +154,7 @@ Ordered by impact. **Audit only — nothing changed.**
 
 2. **Put your own story on your product pages.** A short block on every PDP: *"Wild-gathered in the Okanagan, British Columbia. Hand-crafted by Tristan, 7 years at the bench."* + a link to `/pages/the-handmade-process`. You've already written all of this. It just needs to be where the buying happens.
 
-3. **Publish the four policy pages** (Shopify → Settings → Policies auto-generates them). Biggest trust return in the entire audit suite for ~20 minutes.
+3. **Surface the policies you already have.** *(Revised — see audit 04, Correction 1.)* Paste your existing policy text into Shopify → Settings → Policies so **checkout** links it, and put "14-day returns · Lifetime warranty · Ships from BC in 2 business days" **on every product page**. No new writing needed — you wrote it all already; it's just invisible where it counts.
 
 4. **Add alt text to product images.** Pattern: `"Handmade labradorite and pinecone pendant on sterling silver chain — Spirit Seeds"`. Turns your best asset into a traffic channel.
 
@@ -160,7 +164,7 @@ Ordered by impact. **Audit only — nothing changed.**
 
 ### Do next
 
-7. **Install a review app** (Judge.me has a free tier) and replace the anonymous testimonials with real, named, dated reviews as they arrive. Even 3 real reviews beat 5 anonymous ones. Then add `aggregateRating` to Product schema for stars in Google.
+7. **Fix or remove Fera.** *(Revised — the app is already installed.)* It currently shows placeholder stars on the homepage and nothing on product pages. Either configure it properly (and enable review collection on PDPs + `aggregateRating` schema) or uninstall it and reclaim the page weight. Replace the anonymous testimonials with real, named, dated reviews as they arrive — 3 real ones beat 5 anonymous.
 8. **Differentiate the 10 "Labradorite" titles** — `Labradorite Spirit Seed — Small (#PN021)` etc. Every piece is unique; the titles should say so.
 9. **Delete or redirect `/pages/about`** (empty) → `/pages/story`.
 10. **Build a real FAQ page** answering: shipping times, returns, chain included?, is the pinecone real?, will it break?, how do I care for it? Add FAQ schema. Serves both shoppers and AI assistants.

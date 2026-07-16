@@ -50,13 +50,15 @@ The single most useful thing I found: **almost every dead-end traces back to one
 
 **How big a deal:** 🟠 **High.** You already own everything needed; it's just wired wrong.
 
-### 5. There is no way to answer "what if I don't like it?" — anywhere
+### 5. ~~There is no way to answer "what if I don't like it?"~~ → **CORRECTED: there is — but not where anyone will look**
 
-**What's wrong:** No refund policy, no shipping policy, no returns info, no FAQ. Not in the footer, not on the product page, not in the cart. The word "refund" appears **zero times** on your homepage. (Your "Lifetime Warranty & Repairs" page *does* work — see the correction note below — but it's the only trust page you have.)
+> **⚠️ This finding was WRONG and is corrected (see audit 04, Correction 1).** You **do** have policies: `/pages/shipping-and-returns` (1,012 words, **14-day returns and exchanges**, full shipping rates, RMA process, contact email), `/pages/terms-and-conditions` (3,019 words), `/pages/privacy-policy` (1,159 words) — all linked from the footer. I checked Shopify's *native* `/policies/*` URLs, found 404s, and drew the wrong conclusion.
 
-**Why it costs sales:** Every shopper hits this question right before paying. With no answer, the safe choice is to close the tab. You're also missing express checkout ("Buy it now" / Shop Pay / Apple Pay), so the last step is slower than it needs to be.
+**What's actually wrong:** Those policies appear **only in the footer**. They're absent from the product page and the cart — the two places the question actually gets asked. And Shopify's **checkout** auto-links `/policies/*`, which are empty, so **checkout displays no policies at all**. On top of that, express checkout ("Buy it now" / Shop Pay / Apple Pay) is not enabled, so the final step is slower than it needs to be.
 
-**How big a deal:** 🔴 **Critical.** This is where people who *decided to buy* are being lost.
+**Why it costs sales:** You wrote a real return policy and then put it in the one place nobody looks mid-decision.
+
+**How big a deal:** 🟠 **High** (downgraded from Critical). A *surfacing* fix, not a *writing* fix.
 
 ---
 
@@ -79,8 +81,10 @@ The single most useful thing I found: **almost every dead-end traces back to one
 | Product page | **Dead-end reference** | `BreadcrumbList` schema is emitted, but **no breadcrumb UI is rendered** — the machine-readable back-path exists, the human one doesn't. | JSON-LD contains `"@type":"BreadcrumbList"`; no `<nav>` with breadcrumb class exists in the HTML |
 | Product page | **Missing affordance** | Every product has exactly **1 variant** and is in stock — genuinely one-of-a-kind — but nothing says "only one available." | `products.json`: all 150 products have `variants.length === 1` |
 | Repairs & Warranty page | **Off-site dependency** (downgraded — see correction) | The repair flow **works**, but it hands off to an external **Notion** form on a third-party domain (`spiritseedsform.notion.site`), whose browser tab title is just "Notion". Functional, but it drops the customer out of your brand at a trust-sensitive moment. | `<a href="https://spiritseedsform.notion.site/ebbfc338ec2c46c6983947ead47c6499?pvs=105" title="...">"REPAIR REQUEST FORM"</a>` — verified `200 OK` |
-| Sitewide | **Missing affordance** | **No policy layer exists.** `/policies/refund-policy`, `/policies/shipping-policy`, `/policies/privacy-policy`, `/policies/terms-of-service` → all **404**. Footer contains no policy links (`refund\|return\|shipping\|privacy\|terms\|policy` all absent from the footer block). | All four `GET /policies/*` → `404`; footer keyword scan → all false |
-| Sitewide | **Missing affordance** | No email address or phone number published anywhere. Contact form is the only channel. | No `mailto:` or `tel:` on homepage, contact, custom-orders, or warranty pages |
+| ~~Sitewide~~ | ~~Missing affordance~~ | **❌ RETRACTED — this finding was wrong.** Policies **do** exist as custom pages and **are** footer-linked. See audit 04, Correction 1. My footer keyword scan only covered the first 9,000 characters after the footer marker and missed the links. | `/pages/shipping-and-returns` (1,012 w), `/pages/terms-and-conditions` (3,019 w), `/pages/privacy-policy` (1,159 w) — all 200 |
+| Checkout | **Missing affordance** (replaces the above) | Shopify's checkout auto-links `/policies/*` — all four are **empty/404**, so **checkout shows no policy links**. Your real policies live at custom `/pages/*` URLs checkout doesn't know about. | 4× `GET /policies/*` → 404 |
+| Product page / Cart | **Missing affordance** (replaces the above) | Returns and shipping appear **only** in the footer — never at the decision point. You have a 14-day return window and a lifetime warranty and neither is shown on the product page. | PDP scan: no shipping/returns text |
+| ~~Sitewide~~ | ~~Missing affordance~~ | **❌ RETRACTED — wrong.** An email **is** published: `spiritseedspinecones@gmail.com`, in the returns policy. Real (smaller) issue: it's a Gmail address using the **retired** brand name, and it's buried in a policy page rather than on `/pages/contact`. | `/pages/shipping-and-returns` |
 | Cart | **Missing affordance** | No returns/guarantee reassurance and no shipping estimate at the point of commitment. | `/cart` — generic theme boilerplate only |
 | Empty collections | **Broken flow** | Neither empty collection renders an empty state or a "browse everything instead" CTA. Page just ends. | `/collections/accessories` HTML: no `no products\|there are no products\|empty collection` match |
 
@@ -135,11 +139,13 @@ Because the homepage surfaces no jewelry, **100% of browsing depends on the coll
 
 **One fix closes the cluster:** put a featured-product grid on the homepage. It gives every visitor a path that doesn't depend on the collection layer being correct — and it's the same fix the SXO audit ranks #1.
 
-### 🔑 Root cause 3: There is no trust layer at all, so every "should I risk it?" moment dead-ends
+### 🔑 Root cause 3 (REVISED): The trust layer exists — it's just never shown where the doubt happens
 
-Policies (404), returns (absent), shipping (absent), warranty claims (no form), contact details (form only, no email/phone), express checkout (disabled), reviews (not in schema). Each is small. Together they mean **a shopper who wants to buy has nowhere to resolve their last doubt.**
+> **Revised after audit 04.** The original version of this said "there is no trust layer at all." **That was wrong.** You have a 14-day return policy, a full shipping rate table, a lifetime warranty, a working repair form, a privacy policy, and terms — all written, all live.
 
-**One fix closes the cluster:** publish the four Shopify policy pages and link them in the footer. Shopify generates the templates for you — this is genuinely ~20 minutes of work, and it is the highest value-per-minute item in this entire audit suite.
+The real pattern: **every one of those lives in the footer or on its own page, and nowhere else.** The product page says nothing about returns, shipping, or the warranty. The cart says nothing. Checkout links nothing (Shopify's native `/policies/*` are empty). So a shopper mid-decision has to *go looking* for reassurance — and shoppers don't go looking, they leave.
+
+**One fix closes the cluster:** surface the trust facts you already have at the point of decision — a short block on every product page reading *"14-day returns · Lifetime warranty · Ships from BC in 2 business days"* — and paste the policy text into Shopify Settings → Policies so checkout links it. **Zero new writing required.**
 
 ---
 
@@ -164,8 +170,8 @@ Real strengths — the fixing session should not break them:
 **Audit only — nothing changed. This is for the session that does the fixes.**
 
 ### Tier 1 — customer-facing core-flow breakers (do these first)
-1. **Publish the 4 policy pages** and link them in the footer (Admin → Settings → Policies). *~20 min, biggest trust return in the suite.*
-2. **Put a featured-jewelry grid on the homepage** — 12–24 pendants. *Closes root cause 2.*
+1. **Put a featured-jewelry grid on the homepage** — 12–24 pendants. *Closes root cause 2. Now #1 — confirmed post-JS in audit 04.*
+2. **Surface your policies where they matter** (revised): paste your existing policy text into Admin → Settings → Policies so **checkout** links them, and add returns/shipping/warranty to the **product page**. You already wrote all of this — it just needs to be visible.
 3. **Hide or fill the two empty collections** (`accessories`, `feather-pinecone-earrings`). *~2 min.*
 4. **Repoint footer "Gift Cards"** → `/products/spirit-seed-gift-card`, **and footer "Custom Orders"** → `/pages/custom-orders`. *Free revenue path, currently severed.*
 5. **Remove "Crystal Meanings" → `/pages/under-construction`** from the footer menu (or build the page).

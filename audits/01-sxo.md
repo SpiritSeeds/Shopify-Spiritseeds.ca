@@ -22,13 +22,15 @@ Here are the five things costing you the most, in plain English.
 
 **How big a deal:** 🔴 **Critical.** This is probably the single biggest reason you have no sales. Everything else on this list matters less than this.
 
-### 2. You have no refund policy, no shipping policy, no privacy policy — none of them exist
+### 2. ~~You have no refund policy~~ → **CORRECTED: your policies exist and are good — but checkout doesn't show them**
 
-**What's wrong:** Every standard policy page on your store returns "404 Not Found." The word "refund" appears zero times on your homepage. There is no footer on the site at all.
+> **⚠️ This finding was WRONG and has been corrected (see audit 04, Correction 1).** I checked Shopify's *native* policy URLs (`/policies/refund-policy`), found 404s, and wrongly concluded you had no policies. **You do.** They're custom pages, they're linked in your footer, and they're genuinely well written: `/pages/shipping-and-returns` (1,012 words, **14-day returns**, full shipping rate table), `/pages/terms-and-conditions` (3,019 words), `/pages/privacy-policy` (1,159 words). My "no footer" claim was also wrong — there's a footer section (`id="pagefooter"`), it just isn't a semantic `<footer>` element.
 
-**Why it costs sales:** You're asking a stranger on the internet to send you $140 (your median price) for a handmade thing they can't touch, from a brand they've never heard of, with no stated way to get their money back if it arrives broken or wrong. Nobody does that. This is the "I want to buy but I'm not sure" moment, and you've given them nothing to hold on to.
+**What's actually wrong:** Shopify's **checkout** page automatically links `/policies/*` — and yours are empty, so **at checkout your customer sees no policy links at all**. Your policies are also footer-only: they never appear on the product page or in the cart, where the doubt actually happens. And your shipping isn't free ($10 domestic, $40 international) and isn't mentioned until the footer, while your top competitor puts *"Free Shipping Worldwide"* in their title tag.
 
-**How big a deal:** 🔴 **Critical.** Trust is the whole game for handmade jewelry at this price. This is a hard blocker on your highest-intent visitors — the ones who *wanted* to buy.
+**Why it costs sales:** You did the hard work — writing a real 14-day return policy — and then hid it from the exact moments a shopper needs it: the product page, the cart, and checkout.
+
+**How big a deal:** 🟠 **High** (downgraded from Critical). This is now a *surfacing* problem, not a *writing* problem — which makes it much cheaper to fix.
 
 ### 3. Your positioning move (pinecone → forest) walked away from the one search term you could actually win
 
@@ -259,8 +261,8 @@ Ranked by likely revenue impact. **Audit only — no changes made.**
 | # | Action | Impact | Effort |
 |---|---|---|---|
 | 1 | **Put jewelry on the homepage.** Featured-products grid of 12–24 pendants above the fold. The competitor beating you shows 28. | 🔴 Critical | Low |
-| 2 | **Publish the four policy pages** (refund, shipping, privacy, terms). They currently 404. Shopify generates templates in Settings → Policies. | 🔴 Critical | Low |
-| 3 | **Add a footer.** There is no `<footer>` element on the site. Policies, contact, and story pages have nowhere to live. | 🔴 Critical | Low |
+| 2 | ~~Publish the four policy pages~~ → **CORRECTED: copy your existing policy text into Shopify Settings → Policies** so **checkout** links them (native `/policies/*` are empty). Then surface returns + shipping **on the product page**. Your policies exist and are good — they're just invisible where it counts. | 🟠 High | Low |
+| 3 | ~~Add a footer~~ → **CORRECTED: a footer exists** (`id="pagefooter"`) with policy links. Real issue: those links point at the retired `spiritseedpinecones.com` domain and take a redirect hop. Repoint them to relative URLs. | 🟡 Medium | Trivial |
 | 4 | **Resolve the pinecone/forest split.** Recommendation: **"pinecone" is the search term, "forest" is the brand story.** Title → `Handmade Pinecone & Crystal Jewelry \| Spirit Seeds`. Keep the forest story in the copy. | 🟠 High | Low |
 | 5 | **Fix the two typos**: "Jewerly" → "Jewelry" (title tag); "Reconnect with natures Harmoney" → "Nature's Harmony" (sitewide announcement bar). | 🟠 High | Trivial |
 | 6 | **Fix the Tiger's Eye duplicate** ($122 vs. $250, identical copy, and one lives at a `larimar-*` URL). Audit the other 28 "copy" URLs. | 🟠 High | Medium |
